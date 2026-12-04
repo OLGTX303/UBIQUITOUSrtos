@@ -1,0 +1,8 @@
+{"kind":"telemetry","seq":1,"queue_depth":3}
+{"kind":"telemetry","seq":2,"queue_depth":6}
+{"kind":"telemetry","seq":3,"queue_depth":2}
+{"kind":"telemetry","seq":4,"queue_depth":5}
+{"kind":"telemetry","seq":5,"queue_depth":1}
+{"kind":"telemetry","seq":6,"queue_depth":4}
+{"kind":"telemetry","seq":7,"queue_depth":0}
+{"kind":"telemetry","seq":8,"queue_depth":3}
