@@ -1,0 +1,21 @@
+RACE_DEMO mode=baseline unsynchronized expected=1000000 observed=540777 result=LOST UPDATES
+RACE_DEMO mode=mutex-protected expected=1000000 observed=1000000 result=PASS
+IPC_BLOCKING mode=baseline/synchronous analytics period=100ms deadline=100ms
+CLIENT seq=1 MsgSend_wait=151.092ms deadline=MISS
+CLIENT seq=2 MsgSend_wait=150.486ms deadline=MISS
+CLIENT seq=3 MsgSend_wait=151.273ms deadline=MISS
+CLIENT seq=4 MsgSend_wait=151.336ms deadline=MISS
+CLIENT seq=5 MsgSend_wait=150.998ms deadline=MISS
+IPC_SUMMARY max_wait=151.336ms deadline_misses=5/5
+IPC_BLOCKING mode=reply-first/defer-analytics period=100ms deadline=100ms
+CLIENT seq=1 MsgSend_wait=0.113ms deadline=met
+CLIENT seq=2 MsgSend_wait=0.179ms deadline=met
+CLIENT seq=3 MsgSend_wait=0.409ms deadline=met
+CLIENT seq=4 MsgSend_wait=0.143ms deadline=met
+CLIENT seq=5 MsgSend_wait=0.115ms deadline=met
+DEFERRED telemetry complete seq=1
+DEFERRED telemetry complete seq=2
+DEFERRED telemetry complete seq=3
+DEFERRED telemetry complete seq=4
+DEFERRED telemetry complete seq=5
+IPC_SUMMARY max_wait=0.409ms deadline_misses=0/5
