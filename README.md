@@ -53,3 +53,5 @@ The C budgets are design targets, not measured WCET. The report explains the dif
 
 All group members must review, understand, adapt, and fairly divide the implementation and writing. Replace the contribution placeholders with actual names and work. Do not claim unperformed measurements or forum activity. Disclose AI assistance in line with the assignment instructions.
 
+
+Word report draft: docs/technical_report_draft.docx. Regenerate with docs/generate_docx.js (requires the bundled Node docx package).
