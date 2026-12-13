@@ -1,4 +1,44 @@
-# Greenhouse UWB Robot Positioning — QNX SIL
+<div align="center">
+
+# Greenhouse UWB Robot Positioning
+
+### QNX Neutrino · Software-in-the-Loop (SIL) · Real-Time Systems
+
+**Synthetic UWB localization, resilient IPC, and actuator safety — demonstrated on QNX 8.0 in VMware.**
+
+![QNX](https://img.shields.io/badge/OS-QNX%20Neutrino%208.0-0066A4?style=flat-square)
+![Language](https://img.shields.io/badge/Language-C-A8B9CC?style=flat-square&logo=c)
+![Environment](https://img.shields.io/badge/Environment-VMware-607078?style=flat-square)
+![Hardware](https://img.shields.io/badge/Hardware-Simulation%20Only-3A8F77?style=flat-square)
+
+[Architecture](#architecture) · [Test results](#measured-vm-run) · [Build & run](#build-and-execute) · [Team](#team-members--contributions)
+
+</div>
+
+---
+
+## At a glance
+
+This university project explores **real-time robot positioning and safety** using synthetic ultra-wideband (UWB) measurements and QNX message passing. It is a **software-in-the-loop demonstration**, not a field deployment with physical UWB radios.
+
+| 50-frame simulated run | RMSE before correction | RMSE after correction | IPC deadline misses (after fix) |
+|:--:|:--:|:--:|:--:|
+| **50 frames** | **0.263879 m** | **0.017903 m** | **0 / 5** |
+
+> These are recorded **VM demonstration results**, not physical accuracy or worst-case real-time guarantees.
+
+## Team members & contributions
+
+| Group member | Role | Main contributions |
+|:--|:--|:--|
+| **Khoo Yuan Man**<br>`A24CS0096` | **Edge Sensor & Context Awareness Lead** | Simulated UWB sensor data, periodic sensor sampling, NLOS fault simulation, race-condition testing, and mutex-based resolution. |
+| **Zuo Boyu**<br>`A24CS4045` | **Hard Real-Time Actuator & Safety Lead** | Actuator control, watchdog implementation, safety-state handling, real-time scheduling, and priority inheritance. |
+| **Lee Tung Ern**<br>`A24CS0103` | **QNX IPC & Security Gateway Lead** | Inter-process communication, broker implementation, message validation, IPC blocking testing, and resolution. |
+| **Lee May Yan**<br>`A24CS0101` | **Analytics, GenAI Offloader & Fault-Injection Lead** | Telemetry, experimental data analysis, fault-injection testing, result comparison, and system integration coordination. |
+
+> Contributions above describe the team's assigned responsibilities; each member should review the description for accuracy before submission.
+
+---
 
 ## Project basis
 This project adapts Li, Gao, Zhao, and Mao (2024), “Development and Experimentation of a Real-Time Greenhouse Positioning System Based on IUKF-UWB,” *Agriculture*, 14(9), 1479, https://doi.org/10.3390/agriculture14091479. The paper's greenhouse localization prototype uses four UWB anchors and a tag on a crop-protection mobile carrier, and studies non-line-of-sight (NLOS) distance errors caused by plants and structures. Its reported dynamic RMSE changes from 0.416 m uncorrected to 0.134 m with its IUKF-based method.
@@ -6,6 +46,8 @@ This project adapts Li, Gao, Zhao, and Mao (2024), “Development and Experiment
 Our SIL uses synthetic ranges and a synthetic channel-state flag. It is an educational adaptation; our residual/outlier rejection is not the paper's IUKF, and our simulated result must not be presented as reproducing the paper's field result.
 
 ## Architecture
+
+The project uses a periodic sensor node, an IPC broker, an actuator controller, and a telemetry client, plus standalone concurrency and scheduling demos.
 
 - `sensor_node`: QNX `timer_create(CLOCK_MONOTONIC)` drives 50 synthetic range updates at 100 ms; one range is deliberately biased every fifth sample and marked as simulated NLOS.
 - `ipc_security_broker`: QNX `name_attach` / `name_open` service receives synchronous `MsgSend` messages, checks a demonstration token and checksum, calculates ordinary and corrected trilateration, records error/timing data to `uwb_results.csv`, and forwards positions to the controller.
@@ -51,7 +93,13 @@ The C budgets are design targets, not measured WCET. The report explains the dif
 
 ## Academic integrity and group work
 
-All group members must review, understand, adapt, and fairly divide the implementation and writing. Replace the contribution placeholders with actual names and work. Do not claim unperformed measurements or forum activity. Disclose AI assistance in line with the assignment instructions.
+Each member should verify their listed contributions and understand the implementation and report. Do not claim unperformed measurements or forum activity. Disclose AI assistance according to the assignment instructions.
 
 
-Word report draft: docs/technical_report_draft.docx. Regenerate with docs/generate_docx.js (requires the bundled Node docx package).
+## Project files
+
+- [Technical report (DOCX)](docs/technical_report_draft.docx) — regenerate with `docs/generate_docx.js` (requires the Node `docx` package).
+- [Full report (Markdown)](docs/report.md) — project design, implementation, and evaluation.
+- [Presentation](deliverables/Greenhouse_UWB_QNX_SIL.pptx) — project slides.
+- [Recorded results](results/) — demonstration logs and synthetic UWB measurements.
+- [Source code](src/) — QNX processes and experiments.
