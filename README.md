@@ -98,7 +98,6 @@ Each member should verify their listed contributions and understand the implemen
 
 ## Project files
 
-- [Technical report (DOCX)](docs/technical_report_draft.docx) — regenerate with `docs/generate_docx.js` (requires the Node `docx` package).
 - [Full report (Markdown)](docs/report.md) — project design, implementation, and evaluation.
 - [Presentation](deliverables/Greenhouse_UWB_QNX_SIL.pptx) — project slides.
 - [Recorded results](results/) — demonstration logs and synthetic UWB measurements.
